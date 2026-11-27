@@ -1,0 +1,2 @@
+include README.md LICENSE start.sh steam-launch.sh install.py
+recursive-include tests *.py

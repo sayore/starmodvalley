@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "starmodvalley"
+version = "0.1.0"
+description = "Lokaler Stardew-Valley-Starter, Modpack-Installer und Save-Backup-Manager für Linux"
+readme = "README.md"
+license = { file = "LICENSE" }
+keywords = ["stardew-valley", "smapi", "curseforge", "linux", "proton", "gtk4", "backup"]
+requires-python = ">=3.11"
+
+[project.scripts]
+starmodvalley = "starmodvalley.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["starmodvalley*"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+exclude = ["starmodvalley/ui.py"]
+
+[[tool.mypy.overrides]]
+module = ["starmodvalley.ui"]
+follow_imports = "skip"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+"starmodvalley/ui.py" = ["E402"]
+"tests/smoke_ui.py" = ["E402"]
